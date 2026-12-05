@@ -15,7 +15,7 @@ Rather than coupling application code directly to configuration sections and key
 we will encapsulate configuration access behind Python objects and attributes, resulting
 in a more readable, maintainable, and reusable design.
 
-Consider below `config.ini` file,
+Consider below **`config.ini`** file,
 
 ```python
 # config.ini
