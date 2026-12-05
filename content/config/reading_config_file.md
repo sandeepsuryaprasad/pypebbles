@@ -17,7 +17,7 @@ in a more readable, maintainable, and reusable design.
 
 Consider below `config.ini` file,
 
-```commandline
+```python
 # config.ini
 
 [APPLE]
