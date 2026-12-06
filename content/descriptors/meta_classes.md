@@ -13,6 +13,9 @@ overall functionality remain unchanged. The focus is on understanding how a meta
 can process the `_nodes` declaration and install the required `Field` descriptors 
 automatically when a class is created.
 
+We will reuse the `Field` descriptor implementation from the previous article. 
+The only change in this article is how these descriptors are attached to the mapping classes.
+
 By comparing these two approaches, we can understand how Python metaclasses offer an
 alternative mechanism for customizing class creation and centralizing mapping logic.
 
@@ -51,7 +54,7 @@ class MapFieldsMeta(type):
         return super().__new__(mcls, clsname, bases, clsdict)
 ```
 ### Understanding MapFieldsMeta
-The `MapFieldsMeta` is a custom Python metaclass that automates the creation of 
+`MapFieldsMeta` is a custom Python metaclass that automates the creation of 
 mapping classes. It processes a class's `_nodes` declaration, dynamically creates `Field` 
 descriptors for the specified JSON fields, and provides a common initializer for mapping
 objects.
@@ -77,7 +80,7 @@ class Contact(metaclass=MapFieldsMeta):
         ("phone", None),
     ]
 ```
-When Python executes this class definition, it invokes `MapFieldsMeta` class's `__new__` 
+When Python executes this class definition, it invokes the `__new__` method of `MapFieldsMeta`  
 to construct the `Contact` class. Before the class is created, the metaclass can inspect 
 its declared attributes and modify the class namespace.
 
@@ -139,9 +142,9 @@ for node, mapping in nodes:
 The `_nodes` attribute describes how individual JSON fields should be mapped to 
 Python attributes.
 
-Each entry is a tuple containing,
+Each entry is a tuple containing:
 - **node** The JSON field name.
-- **maping** The mapping type associated with that field.
+- **mapping** The mapping type associated with that field.
 
 A mapping type of `None` represents a direct field mapping or a scalar value, 
 while a class reference identifies the mapping class used for nested data.
@@ -198,7 +201,7 @@ repetitive class-construction logic to the metaclass.
 ### Final Thoughts
 `MapFieldsMeta` demonstrates how Python metaclasses can be used to build declarative 
 object-mapping systems. By processing `_nodes` during class creation, the metaclass 
-automatically create field descriptors and a common initializer, eliminating the
+automatically creates field descriptors and a common initializer, eliminating the
 need to repeat this setup in every mapping class.
 
 Compared with the class decorator implementation from the previous article, 
