@@ -45,7 +45,7 @@ This separation of responsibilities gives us a simple flow:
 By separating parsing from object representation, each part of the implementation has a
 clear responsibility and can be developed and tested independently.
 
-The `JsonPath` class is **The Parsing and Object-Building Layer** and the **entry point 
+The `JsonPath` class is **the Parsing and Object-Building Layer** and the **entry point 
 for converting JSON data into our dynamic Python object model.**
 
 It supports two forms of input:
@@ -58,6 +58,7 @@ Every dictionary is converted into a JsonObject, while primitive values such as 
 
 ```python
 from json import loads, load
+from pathlib import Path
 
 class JsonPath:
     def __init__(self):
@@ -166,9 +167,9 @@ response = """{
 }"""
 ```
 ```commandline
->>> from jsonobjecctify import JsonPath
+>>> from jsonobjectify import JsonPath
 ```
-Create `JsonPath` object from JSON string/response
+Create `JsonPath` object from JSON string or response
 ```commandline
 >>> employee = JsonPath.from_string(response)
 ```
