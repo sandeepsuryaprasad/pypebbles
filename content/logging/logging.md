@@ -156,12 +156,12 @@ when we run the above program in terminal, we get the below output,
 [2026-08-04 08:22:08,788] [INFO]  Calling add function with args 'a': 1 and 'b': 2
 12
 ```
-That's really interesting thing to debug and see what's really happening. The problem
+That's an interesting thing to investigate and see what's really happening. The problem
 in the above function call is that instead of passing numbers to `add` function, we are passing
 numbers in `str` format, So the `add` function instead of adding two numbers it is concatenating.
 
 Now we want to know what's really happening in the code and why is it giving the output
-that it is giving. For debugging purpose, we want our function to output some extra information.
+that it is giving. For debugging purposes, we want our function to output some extra information.
 
 Let's modify our `add` function to output more information in case if we ran our code in debug
 mode.
@@ -174,7 +174,7 @@ logger = Logger(__name__)   # default log level is still `INFO`
 
 def add(a: int, b: int):
     logger.info(f"Calling add function with args 'a': {a} and 'b': {b}")
-    logger.debug("Type of arg 'a': {type(a)} and 'b': type(b)")
+    logger.debug(f"Type of arg 'a': {type(a)} and 'b': type(b)")
     return a + b
 
 print(add("1", "2"))
@@ -225,8 +225,8 @@ Our intention here is to emit only `INFO` messages to terminal during normal run
 messages when we want to run our code in debug mode. We do not want all messages to show up
 in terminal without explicitly requesting for it. 
 
-But from the above code it is very clear that if we have to switch between `DEBUG` and `INFO`
-level, we have make changes in the code. 
+But from the above code it is very clear that if we have to switch between the `DEBUG` and `INFO`
+level, we have to make changes in the code. 
 
 The elegant solution for this problem is to control the log level from terminal.
 
