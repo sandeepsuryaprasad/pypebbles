@@ -1,4 +1,4 @@
-[Previous Article](../profiling/profiling_memory.md)
+[Previous Article](../profiling/profiling_memory.md) \| [Next Article](../data_mapping/data_mapping.md)
 
 ## Implementing the Result Object Pattern for Robust Python CLI Validation
 

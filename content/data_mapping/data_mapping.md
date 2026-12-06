@@ -1,3 +1,5 @@
+[Previous Article](../fsort_cli/fsort.md)
+
 ## Transforming Mappings into Semantic Attribute Interfaces
 
 Python dictionaries provide a convenient way to organize and retrieve 
@@ -332,3 +334,5 @@ The key takeaway is that Python dictionaries do not always have to be accessed t
 dictionary keys. With a small amount of object-oriented abstraction, we can transform 
 ordinary mappings into expressive interfaces that make application code easier to read
 and work with.
+
+[Previous Article](../fsort_cli/fsort.md)
