@@ -38,11 +38,12 @@ makes complex structured data easier to work with.
   }
 ]
 ```
-For the purpose demonstration, let's consider the above `json` file that has a list of 
+For the purpose of this demonstration, let's consider the above `json` file that has a list of 
 only two employee records. Let's design an object-oriented solution for reading and accessing data from the above JSON file.
 
 `employee.py`
 ```python
+from __future__ import annotations
 from json import load
 from pathlib import Path
 
@@ -58,7 +59,7 @@ class Employees:
     @property
     def _json_file_path(self) -> Path:
         """Return the path to the employee JSON file."""
-        path = Path("employee.json")
+        path = Path("employees.json")
         if not path.exists():
             raise FileNotFoundError(f"{path} does not exist")
         return path
@@ -66,7 +67,7 @@ class Employees:
     @property
     def _load_json_data(self) -> list[dict]:
         """Load employee records from the JSON file."""
-        with open(self._path, "r") as json_file:
+        with open(self._path, "r", encoding="utf-8") as json_file:
             return load(json_file)
 
     @property
@@ -273,8 +274,8 @@ Few things to be noted in the above JSON structure,
 * `address` is a `dict` object which has one more `dict` object `geo_location`
 * `skills` is a `list` object, each item of the list is a `dict` object
 
-Now let's try the same solution that we used for our first example. 
-I am going to keep `Employees` class as it is and let's modify `Employee` class to 
+Now let's try the same approach that we used for our first example. 
+I am going to keep `Employees` class as it is and let's modify the `Employee` class to 
 have the above JSON attributes.
 ```python
 class Employee:
@@ -346,15 +347,15 @@ dictionary data. To support an expression such as `employees[0].address.city`,
 the nested dictionary must first be represented by an object that exposes its keys 
 as attributes. 
 
-So the only way to make above code work is by doing something like this,
+The only way to make above code work is by doing something like this,
 ```python
 >>> employees[0].address["city"]  # Indexing Syntax to access the key of the dict
 'Austin'
 >>> employees[0].address.get("city")     # On dict object we are using `get` method
 'Austin'
 ```
-To access the `geo_location` details, you must first navigate through the nested 
-`address` object and then access the required fields within the `geo_location` structure.
+To access the geographical coordinates, we first navigate through the nested `address` 
+object and then access its `geo_location` attribute.
 
 ```python
 >>> employees[0].address["geo_location"]
@@ -379,7 +380,7 @@ as a separate dictionary containing the corresponding skill details.
 >>> employees[1].skills
 [{'name': 'Ruby', 'level': 'Intermediate'}, {'name': 'Rust', 'level': 'Advanced'}]
 ```
-Suppose if we wanted to access the actual values, we would do something like below,
+If we wanted to access the actual values, we would do something like below,
 ```python
 >>> employees[0].skills[0]        # first employee skills
 {'name': 'Python', 'level': 'Advanced'}
@@ -455,11 +456,9 @@ class Address:
             address_info: Dictionary containing the employee's address
                 and geographical information.
         """
-        self.street = address_info["street"]
-        self.suite = address_info["suite"]
         self.city = address_info["city"]
         self.state = address_info["state"]
-        self.zipcode = address_info["zipcode"]
+        self.country = address_info["country"]
         self.geo_location = Location(address_info["geo_location"])
 ```
 ```python
@@ -505,6 +504,9 @@ class Skills:
         if index > len(self.skills) - 1:
             raise IndexError(f"Skill index must be less than {len(self.skills)}")
         return self.skills[index]
+      
+    def __len__(self):
+        return len(self.skills)
 ```
 Now, let's modify the `Employee` class so that the `address` and `skills` attributes are 
 represented by corresponding `Address` and `Skills` objects, rather than exposing the 
