@@ -169,7 +169,7 @@ class HttpCodeLookup:
 Let's create an instance of `HttpCodeLookup` using our http-status code mapping
 and see how we can access the values through dot notation.
 ```commandline
->>> http = HttpCodeLookup(_http_status_codes)
+>>> http = HttpCodeLookup(http_status_codes)
 >>> http.ok
 200
 >>> http.success
@@ -274,12 +274,10 @@ instance attributes: name and code.
 ```python
 class CurrencyInfoLookup:
     def __init__(self, currency_info):
-        name = currency_info[0]
-        code = currency_info[1]
-        setattr(self, "name", name)
-        setattr(self, "code", code)
+        setattr(self, "name", currency_info[0])
+        setattr(self, "code", currency_info[1])
 ```
-The CountryLookup class builds the top-level lookup object. It iterates through the 
+The `CountryLookup` class builds the top-level lookup object. It iterates through the 
 country-to-currency mapping and dynamically creates an attribute for each country using 
 setattr().
 
@@ -288,6 +286,7 @@ corresponding country attribute.
 
 ```python
 class CountryLookup:
+    """Expose country telephone calling codes through attributes."""
     def __init__(self, codes: dict):
         for country, _codes in codes.items():
             setattr(self, country, CurrencyInfoLookup(_codes))
