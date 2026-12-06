@@ -6,7 +6,7 @@ Python-driven automation. Over the last decade, I have focused on designing
 and implementing scalable, reliable, and maintainable automation solutions 
 for UI and API testing using Python, Selenium and related technologies.
 
-**Pypebbles** is my way of sharing that knowledge, along with the practical examples and 
+**pypebbles** is my way of sharing that knowledge, along with the practical examples and 
 insights that I have gained through years of working with Python.
 
 I am an active open-source contributor to the Selenium Python client, with more than 

@@ -15,7 +15,7 @@ Rather than coupling application code directly to configuration sections and key
 we will encapsulate configuration access behind Python objects and attributes, resulting
 in a more readable, maintainable, and reusable design.
 
-Consider below **`config.ini`** file,
+Consider the following **`config.ini`** file,
 
 ```python
 # config.ini
@@ -41,7 +41,7 @@ manufacturer = Google LLC
 country = US
 ```
 The above config file has two different sections `APPLE` and `GOOGLE`, 
-lets see how we can use an object oriented design approach in reading the 
+Lets see how we can use an object oriented design approach in reading the 
 config values in different sections of the file.
 
 
@@ -69,7 +69,7 @@ class Config:
     def __init__(self, section):
         self.section: str = section.upper()
         self._parser: ConfigParser = self.parser
-        self._data: dict = self.parse_to_dict
+        self._data: SectionProxy = self.parse_to_dict
         self._attr: Optional[str] = None
 
     @property
@@ -129,8 +129,7 @@ class Config:
         """
         return f'Config("{self.section}")'
 ```
-Suppose if we want to read the contents of the section `APPLE` here is what we 
-can do,
+if we want to read the contents of the section `APPLE` here's how we can do it,
 ```commandline
 ~$ python3 -i config.py 
 >>> config = Config("APPLE")
@@ -143,7 +142,7 @@ can do,
 >>> config.os_type.value
 'iOS'
 ```
-Similarly if we wanted to read a different section, create a separate instance
+Similarly, if we want to read a different section, create a separate instance
 of `Config` object,
 
 ```commandline
