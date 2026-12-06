@@ -155,7 +155,7 @@ class Reservations:
     @property
     def _load_json_data(self):
         """Load reservation data from the JSON file."""
-        with open(self._path, "r") as json_file:
+        with open(self._path, "r", encoding="utf-8") as json_file:
             return load(json_file)
 
     @property
@@ -174,7 +174,7 @@ class Reservations:
 We can now instantiate the `Reservations` class to load the reservation data and access 
 individual reservation records through the resulting collection.
 ```python
->>> reservations = Reservations("employees.json")
+>>> reservations = Reservations("reservations.json")
 >>> reservations
 <__main__.Reservations object at 0x107332850>
 >>> type(reservations)
@@ -220,7 +220,7 @@ class Reservation:
     Example:
         ``passenger.first_name`` returns the value of the ``first_name``
         JSON field, while ``passenger.contact.email`` provides attribute-based
-        access to the nested address data.
+        access to the nested contact data.
     """
 
     _nodes = [
@@ -359,7 +359,7 @@ class Contact:
         ("alternate_phone", None),
     ]
 ```
-Similarly, The `services` node in the `Flight` class is mapped to the `Services` class, 
+Similarly, the `services` node in the `Flight` class is mapped to the `Services` class, 
 which encapsulates the service information. Let us implement the `Services` class to 
 define the mapping for its individual fields.
 ```python
@@ -609,7 +609,7 @@ class Passenger:
 `cls` refers to the `Passenger` class itself.`nodes` receives the `_nodes` list.
 
 For the tuple `("first_name", None)`, the `_mapping` function maps the `first_name` JSON
-node directly to python attribute `first_name`. where as for `("address", Address)` maps
+node directly to Python attribute `first_name`. where as for `("address", Address)` maps
 `address` JSON node and represent its nested JSON object using the `Address` class.
 The JSON node name and the corresponding Python attribute name are intentionally 
 kept identical to maintain a consistent and easily identifiable mapping between the 
@@ -683,7 +683,7 @@ class Contact:
 class Address:
     ...
 ```
-All the above of them automatically receive the same initialization behavior.
+All of the above automatically receive the same initialization behavior.
 
 ### The complete transformation
 ```python
@@ -740,7 +740,7 @@ This is a classic example of Python ***metaprogramming***
 ***The class declares its data model through `_nodes`, while the decorator generates the 
 corresponding class structure dynamically.***
 
-### Why it is interesting design
+### Why this is an interesting design
 The real strength of your decorator is that it removes repetitive structural code from the model classes.
 Without the decorator, every class would need to explicitly define
 ```python
@@ -751,7 +751,7 @@ and
 def __init__(self, info):
     self.__dict__.update(info)
 ```
-But With the decorator, the model only describes what the structure is,
+But with the decorator, the model only describes what the structure is,
 ```python
 _nodes = [
     ("first_name", None),
@@ -775,13 +775,13 @@ underlying JSON dictionaries:
 <__main__.Services object at 0x1057fb7f0>
 >>> reservations[0].services[0]
 <__main__.Services.Service object at 0x1057fb760>
->>> reservations[0].services[0].name
+>>> reservations[0].flight.services[0].name
 'Premium Meal'
->>> reservations[0].services[0].status
+>>> reservations[0].flight.services[0].status
 'CONFIRMED'
->>> reservations[0].services[1].name
+>>> reservations[0].flight.services[1].name
 'Inflight Wi-Fi'
->>> reservations[0].services[1].status
+>>> reservations[0].flight.services[1].status
 'CONFIRMED'
 ```
 These lookups demonstrate the abstraction provided by the mapper. 
