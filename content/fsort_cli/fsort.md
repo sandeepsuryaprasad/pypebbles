@@ -173,7 +173,7 @@ class Validate:
         if not path.exists():
             return Result(error=f"{path!r} does not exist")
         if not path.is_dir():
-            return Result(error=f"{path!r} does not exist")
+            return Result(error=f"{path!r} is not a directory")
         return Result()
 
     def validate_key(self, key: str):
