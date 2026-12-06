@@ -54,6 +54,7 @@ from pstats import Stats
 from cProfile import Profile
 from pstats import SortKey
 from time import perf_counter, process_time
+from typing import Optional
 
 
 @dataclass
@@ -85,8 +86,8 @@ class Profiler:
         self._end: float = 0.0
         self._cpu_start: float = 0.0
         self._cpu_end: float = 0.0
-        self._profile: Profile = None
-        self._stats: Stats = None
+        self._profile: Optional[Profile] = None
+        self._stats: Optional[Stats] = None
         self.enable_profile: bool = enable_profile
 
     def __enter__(self):
@@ -108,6 +109,8 @@ class Profiler:
 
     def print_profile_stats(self):
         """Display formatted function-call profiling statistics."""
+        if self._stats is None:
+            return
         self._stats.strip_dirs().sort_stats(self.config.sort_key)
         self._stats.print_stats(self.config.limit)
 
@@ -347,7 +350,7 @@ def profile(func=None, *, execution_stats=True, enable_profile=False):
 Now that we have implemented the profile decorator, let's apply it to the existing API tests.
 ```python
 @profile
-def test_resources(client):
+def test_delayed_users(client):
     response = client.get("https://reqres.in/api/users?page=2", headers=headers)
     assert response.status_code == 200
 
@@ -400,9 +403,8 @@ Let's print the profile stats
 ```python
 @profile(enable_profile=True)
 def test_delayed_users(client):
-    with Profiler(enable_profile=True) as p:
-        response = client.get("https://reqres.in/api/users?delay=2", headers=headers)
-        assert response.status_code == 200
+    response = client.get("https://reqres.in/api/users?delay=2", headers=headers)
+    assert response.status_code == 200
 
 @profile(enable_profile=True)
 def test_loop():
@@ -501,7 +503,7 @@ in that class.
 from functools import partial
 from typing import Callable
 
-def profile_class(cls=None, *, execution_stats=True, profile_stats=False):
+def profile_class(cls=None, *, execution_stats=True, enable_profile=False):
     """Profile callable methods in a class.
     Applies the :func:`profile` decorator to each callable method defined
     directly in the class.
@@ -509,17 +511,17 @@ def profile_class(cls=None, *, execution_stats=True, profile_stats=False):
     Args:
         cls: Class whose methods are to be profiled.
         execution_stats: Display execution timing statistics.
-        profile_stats: Display detailed profiling statistics.
+        enable_profile: Display detailed profiling statistics.
 
     Returns:
         The decorated class.
     """
     if cls is None:
-        return partial(profile_class, execution_stats=execution_stats, profile_stats=profile_stats)
+        return partial(profile_class, execution_stats=execution_stats, enable_stats=enable_profile)
 
     def _decorate_each_method(method: Callable):
         """Apply the profiling decorator to a class method."""
-        return profile(method, execution_stats=execution_stats, profile_stats=profile_stats)
+        return profile(method, execution_stats=execution_stats, enable_stats=enable_profile)
 
     for name, value in cls.__dict__.items():
         if callable(value) and not name.startswith("__"):
@@ -553,7 +555,7 @@ platform darwin -- Python 3.9.6, pytest-7.4.4, pluggy-1.3.0 -- /Library/Develope
 cachedir: .pytest_cache
 rootdir: /Users/sandeepsuryaprasad/Documents/articles/profiler
 plugins: anyio-4.12.1, instafail-0.5.0, trio-0.8.0, mock-3.12.0
-collected 2 items                                                             
+collected 3 items                                                             
 
 profiler.py::TestClass::test_delayed_users 
 ------------------------------
