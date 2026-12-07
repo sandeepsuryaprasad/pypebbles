@@ -143,10 +143,12 @@ class Profiler:
         Args:
             filename: Path to the file where profiling statistics are saved.
         """
+        if self._stats is None:
+            raise RuntimeError("Profiling statistics are not available.")
         self._stats.dump_stats(filename)
 ```
 
-### Using the Profiler to profile API Calls
+### Using the Profiler to Profile API Calls
 
 Now that we have implemented the Profiler class, let's see how it can be used to measure 
 the performance of real-world operations.
@@ -166,7 +168,7 @@ For each API request, we can measure the total wall-clock elapsed time, CPU proc
 when required, inspect the function-call statistics collected by cProfile.
 
 Let's start by applying the profiler explicitly to each API test. 
-Let's Consider two test methods, `test_delayed_users` and `test_loop`, the first method 
+Let's consider two test methods, `test_delayed_users` and `test_loop`, the first method 
 invokes an HTTP `GET` to request against a delayed API endpoint and the second test method 
 that calculates the sum of 100 million integers. We will use the `Profiler` class to measure 
 the request's wall-clock execution time, CPU process time  and analyze the underlying function-call 
@@ -203,7 +205,7 @@ def test_loop():
     total = sum(i for i in range(0, 100000000))
     assert total == 4999999950000000
 ```
-Before introducing any profiling , we will execute the `test_delayed_users` and `test_loop`
+Before introducing any profiling, we will execute the `test_delayed_users` and `test_loop`
 tests independently using `pytest`
 ```commandline
 ~$ pytest -vs profiler.py::test_delayed_users
@@ -229,7 +231,7 @@ collected 1 item
 profiler.py::test_loop PASSED
 ===================================== 1 passed in 2.52s =================================
 ```
-The tests are passed. Now let's start by profiling the `test_delayed_users` and `test_loop` tests
+The tests have passed. Now let's start by profiling the `test_delayed_users` and `test_loop` tests
 by wrapping them inside the context manager.
 
 ```python
@@ -291,7 +293,7 @@ profiling-specific logic into the tests themselves.
 Ideally, we should be able to enable profiling without changing the implementation 
 of the functions or tests that we want to measure.
 
-That's where decorators come into picture. Python decorators provide an elegant solution 
+That's where decorators come into the picture. Python decorators provide an elegant solution 
 to this problem. A decorator allows us to wrap an existing function with additional 
 behavior without modifying the function's implementation.
 
@@ -351,7 +353,7 @@ Now that we have implemented the profile decorator, let's apply it to the existi
 ```python
 @profile
 def test_delayed_users(client):
-    response = client.get("https://reqres.in/api/users?page=2", headers=headers)
+    response = client.get("https://reqres.in/api/users?delay=2", headers=headers)
     assert response.status_code == 200
 
 @profile
@@ -473,7 +475,7 @@ total wall-clock time and CPU time, do not turn on the profiling.
 
 Consider a test class containing several test methods. 
 ```python
-class TestClass:
+class TestUser:
     def test_delayed_users(self, client):
         response = client.get("https://reqres.in/api/users?delay=2", headers=headers)
         assert response.status_code == 200
@@ -517,11 +519,11 @@ def profile_class(cls=None, *, execution_stats=True, enable_profile=False):
         The decorated class.
     """
     if cls is None:
-        return partial(profile_class, execution_stats=execution_stats, enable_stats=enable_profile)
+        return partial(profile_class, execution_stats=execution_stats, enable_profile=enable_profile)
 
     def _decorate_each_method(method: Callable):
         """Apply the profiling decorator to a class method."""
-        return profile(method, execution_stats=execution_stats, enable_stats=enable_profile)
+        return profile(method, execution_stats=execution_stats, enable_profile=enable_profile)
 
     for name, value in cls.__dict__.items():
         if callable(value) and not name.startswith("__"):
@@ -529,11 +531,11 @@ def profile_class(cls=None, *, execution_stats=True, enable_profile=False):
 
     return cls
 ```
-Now let's apply the above class decorator the our test class `TestUsers`
+Now let's apply the above class decorator to our test class `TestUser`
 
 ```python
 @profile_class
-class TestClass:
+class TestUser:
     def test_delayed_users(self, client):
         response = client.get("https://reqres.in/api/users?delay=2", headers=headers)
         assert response.status_code == 200
@@ -574,12 +576,12 @@ Time Elapsed : 2.627 seconds
 CPU Time     : 2.626 seconds
 ------------------------------
 PASSED
-============================================ 2 passed in 5.12s ====================================
+============================================ 3 passed in 5.12s ====================================
 ```
 
 ```python
 @profile_class(enable_profile=True)
-class TestClass:
+class TestUser:
     def test_delayed_users(self, client):
         response = client.get("https://reqres.in/api/users?delay=2", headers=headers)
         assert response.status_code == 200
@@ -600,7 +602,7 @@ platform darwin -- Python 3.9.6, pytest-7.4.4, pluggy-1.3.0 -- /Library/Develope
 cachedir: .pytest_cache
 rootdir: /Users/sandeepsuryaprasad/Documents/articles/profiler
 plugins: anyio-4.12.1, instafail-0.5.0, trio-0.8.0, mock-3.12.0
-collected 2 items
+collected 3 items
 
 profiler.py::TestClass::test_delayed_users
 ------------------------------
@@ -663,7 +665,7 @@ CPU Time     : 6.455 seconds
         1    0.000    0.000    0.000    0.000 profiler.py:72(__exit__)
 
 PASSED
-======================================= 2 passed in 8.96s =======================================
+======================================= 3 passed in 8.96s =======================================
 ```
 ### Trade-off introduced by class decorator
 Although the class decorator significantly reduces repetitive code by applying the 
@@ -700,7 +702,7 @@ The choice between them depends on whether the primary requirement is
 ### Final Thoughts
 In this article, we started by building a reusable `Profiler` class that combines 
 `time.perf_counter` and `time.process_time` for measuring wall-clock execution time and 
-cpu time with `cProfile` for collecting function-call statistics. 
+CPU time with `cProfile` for collecting function-call statistics. 
 We then used the profiler as a context manager to explicitly define the portion of code
 that should be measured.
 
