@@ -557,7 +557,7 @@ class TestUser:
 When we execute the above test class, the class-level decorator automatically profiles 
 each test method and produces the following output.
 ```commandline
-~$ pytest -vs profiler.py::TestClass
+~$ pytest -vs profiler.py::TestUser
 ======================================== test session starts ======================================
 platform darwin -- Python 3.9.6, pytest-7.4.4, pluggy-1.3.0 -- /Library/Developer/CommandLineTools/usr/bin/python3
 cachedir: .pytest_cache
@@ -565,18 +565,19 @@ rootdir: /Users/sandeepsuryaprasad/Documents/articles/profiler
 plugins: anyio-4.12.1, instafail-0.5.0, trio-0.8.0, mock-3.12.0
 collected 3 items                                                             
 
-profiler.py::TestClass::test_delayed_users 
+profiler.py::TestUser::test_delayed_users 
 ------------------------------
 Time Elapsed : 2.382 seconds
 CPU Time     : 0.010 seconds
 ------------------------------
 PASSED
-profiler.py::TestClass::test_resources
+profiler.py::TestUser::test_resources
 ------------------------------
 Time Elapsed : 0.313 seconds
 CPU Time     : 0.003 seconds
 ------------------------------
-profiler.py::TestClass::test_loop
+PASSED
+profiler.py::TestUser::test_loop
 ------------------------------
 Time Elapsed : 2.627 seconds
 CPU Time     : 2.626 seconds
@@ -602,7 +603,7 @@ class TestUser:
 ```
 
 ```commandline
-~$ pytest -vs profiler.py::TestClass
+~$ pytest -vs profiler.py::TestUser
 ==================================== test session starts ==========================================================
 platform darwin -- Python 3.9.6, pytest-7.4.4, pluggy-1.3.0 -- /Library/Developer/CommandLineTools/usr/bin/python3
 cachedir: .pytest_cache
@@ -610,7 +611,7 @@ rootdir: /Users/sandeepsuryaprasad/Documents/articles/profiler
 plugins: anyio-4.12.1, instafail-0.5.0, trio-0.8.0, mock-3.12.0
 collected 3 items
 
-profiler.py::TestClass::test_delayed_users
+profiler.py::TestUser::test_delayed_users
 ------------------------------
 Time Elapsed : 2.381 seconds
 CPU Time     : 0.010 seconds
@@ -633,7 +634,7 @@ CPU Time     : 0.010 seconds
         1    0.000    0.000    2.378    2.378 connection.py:69(handle_request)
 
 PASSED
-profiler.py::TestClass::test_resources 
+profiler.py::TestUser::test_resources 
 ------------------------------
 Time Elapsed : 0.313 seconds
 CPU Time     : 0.005 seconds
@@ -656,7 +657,7 @@ CPU Time     : 0.005 seconds
         1    0.000    0.000    0.311    0.311 connection.py:69(handle_request)
 
 PASSED
-profiler.py::TestClass::test_loop
+profiler.py::TestUser::test_loop
 ------------------------------
 Time Elapsed : 6.461 seconds
 CPU Time     : 6.455 seconds
