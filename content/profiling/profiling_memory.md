@@ -11,7 +11,7 @@ dataset containing approximately half a million records collected from countries
 ### Large CSV file
 You can download the entire dataset  [HERE](https://data.who.int/dashboards/covid19/data)
 
-The size of the csv file around 19 MB and it has 583440 rows of data in it.
+The CSV file is approximately 19 MB in size and it has 583440 rows of data in it.
 ```commandline
 Date_reported,Country_code,Country,WHO_region,New_cases,New_deaths
 04/01/20,AF,Afghanistan,EMR,,
@@ -30,7 +30,7 @@ different Python data structures, including **tuples**, **dictionaries**, **name
 We will then use Python's built-in **tracemalloc** module to measure and compare the memory 
 allocated by each representation.
 
-The objective is to learn how tracemalloc works, but to understand how 
+The objective is not only to learn how tracemalloc works, but to understand how 
 our choice of data structure can affect the memory footprint of a Python application 
 when working with large collections of objects.
 
@@ -92,7 +92,7 @@ The Memory class implements the decorator protocol through its `__call__` method
 When applied to a function, it starts memory tracing, executes the function, 
 reports the current and peak memory usage, and stops tracing.
 
-The decorator also returns the original function's result, allowing us to continue '
+The decorator also returns the original function's result, allowing us to continue
 working with the data structure after measuring its memory consumption.
 
 We'll use this decorator throughout the experiment to profile the different Python 
@@ -180,7 +180,7 @@ Peak Memory Usage:    269.20 MB
 >>> 
 ```
 After converting the dataset into a list of dictionaries, we can see that its peak memory 
-consumption has increased to **269.18 MB**, compared with **184.60 MB** for the list of
+consumption has increased to **269.20 MB**, compared with **184.60 MB** for the list of
 lists. That's an increase of approximately **45.8%**.
 
 This increase is primarily due to the additional memory overhead introduced by Python 
@@ -224,8 +224,8 @@ Peak Memory Usage:    171.28 MB
 ('04/01/20', 'DZ', 'Algeria', 'AFR', '', '')
 ```
 After converting the dataset into a list of tuples, the peak memory consumption drops to
-**171.28 MB**, compared with **184.60 MB** for the list of lists. That's a reduction of **7.2%**
-compare to lists.
+**171.28 MB**, compared with **184.60 MB** for the list of lists. That's a reduction of 
+approximately **7.2%** compared with lists.
 
 The reduction in memory consumption is primarily due to the difference in how Python 
 manages the internal storage of lists and tuples. Lists are mutable and support dynamic 
@@ -326,8 +326,8 @@ class Covid:
         self.new_deaths = new_deaths
 
 @MemoryProfiler
-def read_csv():
-    with open("data.csv", encoding="utf-8-sig") as f:
+def read_csv(filename):
+    with open(filename, encoding="utf-8-sig") as f:
         records = [ ]
         rows = reader(f)
         headers = next(rows)        # skipping headers
@@ -356,7 +356,7 @@ False
 >>> 
 ```
 With `__slots__`, the peak memory consumption drops to **162.37 MB**, compared with 
-approximately **184.23 MB** without slots, representing a reduction of **11.86%**.
+approximately **184.63 MB** without slots, representing a reduction of **11.86%**.
 
 This demonstrates how `__slots__` can improve memory efficiency when creating large
 numbers of instances with a fixed set of attributes.
@@ -373,7 +373,7 @@ from dataclasses import dataclass
 
 @dataclass
 class Covid:
-    data: str
+    date: str
     country_code: str
     country: str
     who_region: str
@@ -381,8 +381,8 @@ class Covid:
     new_deaths: str
 
 @MemoryProfiler
-def read_csv():
-    with open("data.csv", encoding="utf-8-sig") as f:
+def read_csv(filename):
+    with open(filename, encoding="utf-8-sig") as f:
         records = [ ]
         rows = reader(f)
         headers = next(rows)        # skipping headers
