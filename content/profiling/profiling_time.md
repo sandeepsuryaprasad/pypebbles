@@ -422,21 +422,27 @@ rootdir: /Users/sandeepsuryaprasad/Documents/articles/profiler
 plugins: anyio-4.12.1, instafail-0.5.0, trio-0.8.0, mock-3.12.0
 collected 1 item
 
-profiler.py::test_delayed_users
+profiler.py::test_delayed_users 
 ------------------------------
-Time Elapsed : 2.443 seconds
-CPU Time     : 0.013 seconds
+Time Elapsed : 2.422 seconds
+CPU Time     : 0.012 seconds
 ------------------------------
-         4 function calls in 2.443 seconds
+         5846 function calls (5731 primitive calls) in 2.423 seconds
 
    Ordered by: cumulative time
+   List reduced from 568 to 10 due to restriction <10>
 
    ncalls  tottime  percall  cumtime  percall filename:lineno(function)
-        1    0.000    0.000    2.443    2.443 profiler.py:165(test_delayed_users)
-        1    2.443    2.443    2.443    2.443 profiler.py:64(__enter__)
-        1    0.000    0.000    0.000    0.000 profiler.py:54(__init__)
-        1    0.000    0.000    0.000    0.000 <string>:2(__init__)
-
+        1    0.000    0.000    2.422    2.422 profiler.py:216(test_delayed_users)
+        1    0.000    0.000    2.422    2.422 _client.py:1036(get)
+        1    0.000    0.000    2.422    2.422 _client.py:771(request)
+        1    0.000    0.000    2.422    2.422 _client.py:879(send)
+        1    0.000    0.000    2.421    2.421 _client.py:930(_send_handling_auth)
+        1    0.000    0.000    2.421    2.421 _client.py:964(_send_handling_redirects)
+        1    0.000    0.000    2.421    2.421 _client.py:1001(_send_single_request)
+        1    0.000    0.000    2.419    2.419 default.py:230(handle_request)
+        1    0.000    0.000    2.419    2.419 connection_pool.py:199(handle_request)
+        1    0.000    0.000    2.418    2.418 connection.py:69(handle_request)
 PASSED
 ============================================= 1 passed in 2.56s ============================
 ```
