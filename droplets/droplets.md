@@ -7,3 +7,10 @@ interesting Python techniques without the scope of a full-length article.
 The goal is to provide short and focused exercises that encourage experimentation, 
 strengthen problem-solving skills, and offer practical insights into writing clean and 
 effective Python code.
+
+<div class="articles-grid">
+  <div class="article-box">
+    <h3>Creating a Custom Floating-Point Range Using Generators</h3>
+    <a href="./custom_iterators/iterators.html">Read article →</a>
+  </div>
+</div>
