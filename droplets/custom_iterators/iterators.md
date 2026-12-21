@@ -69,7 +69,7 @@ Feeding the generator to a `for` loop by passing custom step value
 4.9
 5.0
 ```
-Since generators are iterators, we can feeding the generator to `next` function
+Since generators are iterators, we can feed the generator to `next` function
 ```console
 >>> f = frange(1, 5)
 >>>
