@@ -10,7 +10,7 @@ effective Python code.
 
 <div class="articles-grid">
   <div class="article-box">
-    <h3>Custom Floating-Point Iterator Using Generators</h3>
+    <h3>Custom Floating-Point Iterator Using Generator function</h3>
     <a href="./custom_iterators/iterators.html">Read article →</a>
   </div>
 </div>
