@@ -1,5 +1,7 @@
 ## Custom Iterator using a Generator Function
 
+Python's built-in range() function supports only integer values. When working with floating-point numbers, we can create a custom range function using a generator. The following implementation uses yield to generate values incrementally, allowing us to iterate over a sequence of floating-point numbers without creating a list in memory.
+
 ```python
 def frange(start, stop, step=0.5):
     """Generate a sequence of floating-point values within a specified range."""
