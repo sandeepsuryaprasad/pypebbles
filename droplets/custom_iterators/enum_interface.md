@@ -1,6 +1,6 @@
 ## Creating a Case-Insensitive Interface for Enum Members
 
-Python's **`Enum`** provides a structured way to define named constants, but accessing its members is case-sensitive. By implementing *`__getattr__`*, we can create a simple wrapper that allows case-insensitive access to HTTP status codes while returning their corresponding integer values.
+Python's **`Enum`** provides a structured way to define named constants, but accessing its members is case-sensitive. By implementing **`__getattr__`**, we can create a simple wrapper that allows case-insensitive access to HTTP status codes while returning their corresponding integer values.
 
 ```python
 class _HttpStatus(Enum):
