@@ -13,9 +13,6 @@ effective Python code.
     <h3>Custom Floating-Point Iterator Using Generator function</h3>
     <a href="./custom_iterators/iterators.html">Read article →</a>
   </div>
-</div>
-
-<div class="articles-grid">
   <div class="article-box">
     <h3>Creating a Case-Insensitive Interface for Enum Members</h3>
     <a href="./custom_iterators/enum_interface.html">Read article →</a>
