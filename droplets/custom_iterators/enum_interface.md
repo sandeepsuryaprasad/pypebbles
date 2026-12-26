@@ -3,6 +3,8 @@
 Python's **`Enum`** provides a structured way to define named constants, but accessing its members is case-sensitive. By implementing **`__getattr__`**, we can create a simple wrapper that allows case-insensitive access to HTTP status codes while returning their corresponding integer values.
 
 ```python
+from enum import Enum
+
 class _HttpStatus(Enum):
     OK = 200
     NOT_FOUND = 404
