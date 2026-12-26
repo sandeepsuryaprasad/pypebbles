@@ -11,10 +11,10 @@ effective Python code.
 <div class="articles-grid">
   <div class="article-box">
     <h3>Custom Floating-Point Iterator Using Generator function</h3>
-    <a href="./custom_iterators/iterators.html">Read article →</a>
+    <a href="./content/iterators.html">Read article →</a>
   </div>
   <div class="article-box">
     <h3>Creating a Case-Insensitive Interface for Enum Members</h3>
-    <a href="./custom_iterators/enum_interface.html">Read article →</a>
+    <a href="./content/enum_interface.html">Read article →</a>
   </div>
 </div>
