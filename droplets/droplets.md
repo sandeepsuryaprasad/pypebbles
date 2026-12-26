@@ -17,11 +17,9 @@ effective Python code.
   <div class="article-box">
     <h3>Creating a Case-Insensitive Interface for Enum Members</h3>
     <a href="./content/enum_interface.html">Read article →</a>
-    
   </div>
-    </div>
-        <div class="article-box">
-            <h3>Implementation of Custom Floating-Point Iterator using Iterator protocol</h3>
-            <a href="./content/iterator_class.html">Read article →</a>
-        </div>
-</div>
+  
+  <div class="article-box">
+        <h3>Implementation of Custom Floating-Point Iterator using Iterator protocol</h3>
+        <a href="./content/iterator_class.html">Read article →</a>
+  </div>
