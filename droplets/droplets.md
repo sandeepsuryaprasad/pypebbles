@@ -20,7 +20,11 @@ effective Python code.
   </div>
   
   <div class="article-box">
-        <h3>Implementation of Custom Floating-Point Iterator using Iterator protocol</h3>
+        <h3>Implementation of Custom Floating-Point Iterator using Iterator Protocol</h3>
         <a href="./content/iterator_class.html">Read article →</a>
+  </div>
+  <div class="article-box">
+        <h3>Custom Reverse Iterator using Iterator Protocol</h3>
+        <a href="./content/reverse_iterator.html">Read article →</a>
   </div>
 </div>
