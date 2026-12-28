@@ -1,4 +1,4 @@
-## __getitem__ as fallback mechanism of __iter__ is not implemented
+## __getitem__ as fallback mechanism if __iter__ is not implemented
 
 This implementation uses **`__getitem__`** to generate floating-point values incrementally, rather than implementing the iterator protocol explicitly.
 Python uses **`__getitem__`** as fallback mechanism if **`__iter__`** is not implemented.
