@@ -29,6 +29,6 @@ effective Python code.
   </div>
   <div class="article-box">
         <h3>Iterating Over Objects Using __getitem__ Without __iter__</h3>
-        <a href="./content/iterator_getitem.html">Read article →</a>
+        <a href="./content/iterable_getitem.html">Read article →</a>
   </div>
 </div>
