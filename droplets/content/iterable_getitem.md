@@ -12,7 +12,7 @@ class Frange:
 
     def __getitem__(self, item):
         if self.start > self.stop:
-            raise StopIteration
+            raise IndexError
         value = self.start
         self.start = self.start + self.step
         return value
