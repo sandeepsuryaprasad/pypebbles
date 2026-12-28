@@ -27,4 +27,8 @@ effective Python code.
         <h3>Custom Reverse Iterator using Iterator Protocol</h3>
         <a href="./content/reverse_iterator.html">Read article →</a>
   </div>
+  <div class="article-box">
+        <h3>Iterating Over Objects Using __getitem__ Without __iter__</h3>
+        <a href="./content/iterator_getitem.html">Read article →</a>
+  </div>
 </div>
